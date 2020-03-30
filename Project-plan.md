@@ -1,11 +1,13 @@
 # Aim
-_Leptospirillum ferriphilum_ is a chemolithoautotrophic acidophile, a bacteria that lives in acidic, metal-rich environments with mild temperatures, of around 30-40ºC (Christel _et al._, 2018). This bacteria is an iron oxidiser, which means that it uses ferrous iron (Fe<sup>2+</sup>) as an electron donor, generating ferric iron (Fe<sup>3+</sup>); and it can also fixate CO<sub>2</sub> as its carbon source.
+_Leptospirillum ferriphilum_ is a chemolithoautotrophic acidophile, a bacteria that lives in acidic, metal-rich environments with mild temperatures, of around 30-40ºC (Christel _et al._, 2018). This bacteria is an iron oxidiser, which means that it uses ferrous iron (Fe<sup>2+</sup>) as an electron donor, generating ferric iron (Fe<sup>3+</sup>); and it can also fixate CO<sub>2</sub> as its carbon source (Madigan et al. 2014, Unit 3).
 
-_L. ferriphilum_'s niche is commonly acid drainage from mines, where minerals (FeS<sub>2</sub>) are exposed to oxygen and Fe<sup>2+</sup> is released (Brock). This is normally an environmental problem, as the resulting ferric iron reacts with FeS<sub>2</sub>, creating sulfuric acid (H2SO4)
+_L. ferriphilum_'s niche is commonly acid drainage from mines, where minerals (FeS<sub>2</sub>) are exposed to oxygen and Fe<sup>2+</sup> is released. This is normally an environmental problem, as the resulting ferric iron reacts with FeS<sub>2</sub>, creating sulfuric acid (H<sub>2</sub>SO<sub>4</sub>) and more Fe<sup>2+</sup>, which feeds the cycle and severely acidifies the conditions (Madigan et al. 2014, Unit 4). Iron oxidisers can, however, be used for biomining and bioleaching. Approximately 25% of all copper is obtained by bioleaching using iron oxidisers (Madigan et al. 2014, Unit 4), as the reaction needs acidic conditions and produces ferrous iron. 
 
-What is the aim of your project? What question(s) do you want to answer with your
-research?
-two types of _L. ferriphilum_ cultures. 
+In spite of its importance, there was no complete genome of _L. ferriphilum_ previous to the study by Christel _et al._, which meant that much of its metabolism and its adaptation to these particular environments was unknown. A complete genome, together with the studying of its transcriptome and proteome, would allow us to study interesting metabolism such as nitrogen fixation, metal resistance, pH homeostasis and oxidative stress management.
+
+This is precisely what Christel _et al._ set out to do and presented in their article. In addition to whole genome sequencing and _de novo_ genome assembly, they obtained transcriptome data from two types of cultures and analysed the differential expression. These data correspond to three cultures of _L. ferriphilum_ grown in chemostat conditions with Fe<sup>2+</sup> and two bioleaching cultures of _L. ferriphilum_ grown in batch on chalcopyrite (CuFeS<sub>2</sub>).
+
+The aim of this project is to reproduce some of the analyses in Christel _et al._, excluding those done on the proteome.
 
 # Methods
 To fulfill the aim of the project, two different analyses will be performed. The first one is a _de novo_ genome assembly and annotation, which makes use of genomic data from long-read whole-genome sequencing using PacBio. The fully assembled genome will also be used to infer synteny with a closely-related species. The second analysis is a differential expression analysis, which makes use of paired reads from RNAseq data for the two types of _L. ferriphilum_ cultures. 
@@ -85,3 +87,7 @@ The initial, tentative time plan can be seen in Fig. 4. Some extra analyses migh
 _**Table 4:** Initial time plan for the different tasks_
 
 # References
+
+Christel S, Herold M, Bellenberg S, Hajjami ME, Buetti-Dinh A, Pivkin IV, Sand W, Wilmes P, Poetsch A, Dopson M. 2018. Multi-omics Reveals the Lifestyle of the Acidophilic, Mineral-Oxidizing Model Species Leptospirillum ferriphilumT. Applied and Environmental Microbiology, doi 10.1128/AEM.02091-17.
+
+Madigan MT, Martinko JM, Bender KS, Buckley DH, Stahl DA. 2014. Brock biology of microorganisms. 
