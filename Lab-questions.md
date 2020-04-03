@@ -24,9 +24,15 @@
 
 **How many contigs do you expect? How many do you obtain?**
 
+Ideally, one would expect one contig per chromosome. In our organism of interest, this means we would expect one contig. However, in the article, Christel _et al._ found an additional contig they speculated it belonged to a prophage. Thus, it is expected to find two contigs.
+
+In the end, four contigs were found with the alignment through Canu. However, two of those did not have enough coverage to be considered. One was assembled from 5 reads and had 1.35x coverage, and the other one was only one read. Thus, if these are excluded, the two expected contigs are the ones that are left. 
+
 **What is the difference between a ‘contig’ and a ‘unitig’?**
 
 **What is the difference between a ‘contig’ and a ‘scaffold’?**
+
+A contig is a contiguous sequence that has been reconstructed from overlapping reads in an assembly and thus has no gaps. A scaffold is a collection of contigs, of which their order and orientation is known due to paired reads, but there are gaps whose sequence we do not know between the contigs.
 
 **What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?**
 
