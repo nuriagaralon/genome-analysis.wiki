@@ -1,0 +1,6 @@
+* [Home](https://github.com/nuriagaralon/genome-analysis/wiki)
+* [Project plan](https://github.com/nuriagaralon/genome-analysis/wiki/Project-plan)
+* [1. Genome Assembly]()
+* [2. Differential expression analysis]()
+* [Analysis log](https://github.com/nuriagaralon/genome-analysis/wiki/Analysis-log)
+* [Lab questions](https://github.com/nuriagaralon/genome-analysis/wiki/Lab-questions)
