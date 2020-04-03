@@ -53,8 +53,8 @@ _**Fig. 1:** Input/output workflow diagram. The purple boxes represent actions a
 
 |  Analysis | Data               |              Type             |  Source        | Size   |
 |:---------:|--------------------|:-----------------------------:|----------------|:------:|
-| 1         | PacBio SMRT cells  | DNA, Whole Genome Sequencing  | SRA PRJEB21703 | 2.5GB  |
-| 2         | Illumina HiSeq2500 | RNA, Transcriptome Sequencing | SRA PRJEB21842 | 25GB   |
+| 1         | PacBio SMRT cells  | DNA, Whole Genome Sequencing  | SRA [ERP023978](https://www.ncbi.nlm.nih.gov/Traces/study/?acc=ERP023978&o=acc_s%3Aa) | 2.5GB  |
+| 2         | Illumina HiSeq2500 | RNA, Transcriptome Sequencing | SRA [ERP024141](https://trace.ncbi.nlm.nih.gov/Traces/study/?acc=ERP024141&o=acc_s%3Aa) | 25GB   |
 
 _**Table 3:** Data used for the two main analyses in the project._
 
