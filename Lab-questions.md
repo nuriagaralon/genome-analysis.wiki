@@ -28,7 +28,7 @@ The intermediate steps of quality checking and trimming generate useful informat
 
 **How many contigs do you expect? How many do you obtain?**
 
-Ideally, one would expect one contig per chromosome. In our organism of interest, this means we would expect one contig. However, in the article, Christel _et al._ found an additional contig they speculated it belonged to a prophage. Thus, it is expected to find two contigs.
+Ideally, one would expect one contig per chromosome. In our organism of interest, this means we would expect one contig. However, in the article, Christel _et al._ found an additional contig they speculated it belonged to a phage. Thus, it is expected to find two contigs.
 
 In the end, four contigs were found with the alignment through Canu. However, two of those did not have enough coverage to be considered. One was assembled from 5 reads and had 1.35x coverage, and the other one was only one read. Thus, if these are excluded, the two expected contigs are the ones that are left. 
 
@@ -59,9 +59,13 @@ Using `grep`, we have found that there are no other letters apart from AGTC. How
 
 ## Assembly evaluation
 
-**What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)**
+**What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig...)**
+
+If we add the sequence length of the contigs from longest to shortest and stop when we have 50% or more than the total length, N50 is the length of the shortest contig used. Similarly, N90 is the shortest contig when we have 90% of the sequence or more. Thus, the larger these numbers are, the better the assembly is, as it means that fewer contigs represent more of the sequence. There is no measure that by itself can accurately summarize assembly quality, as a good assembly depends on many different factors. It is good to have long contigs, as well as a total size and number of ORFs similar to the reference genome or genomes from similar species. It is also good if the assembly and the data are consistent: deep coverage consistent along the length of the genome, consistent paired reads and few mismatches when mapping the reads to the assembly.
 
 **How does your assembly compare with the reference assembly? What can have caused the differences?**
+
+The dot plots indicate a large translocation and part of the genome is duplicated. This is likely because the genome is circular, so the assemblies do not start at the same point, and my assembly probably has the same sequence at the beginning and the end.
 
 **Why do you think your assembly is better/worse than the public one?**
 
