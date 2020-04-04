@@ -20,7 +20,11 @@
 ## Genome and Metagenome Assembly
 **What information can you get from the plots and reports given by the assembler (if you get any)?**
 
+In the report file for the Canu assembly (together with quality check and trimming), `lferriphilum.report`, the most important information we can find is the read length, amount of overlaps and contig length. There is, however, more information shown in the report. First, it reports the amount of reads and bases found in the input and the histogram of read length. It also reports the histogram of k-mers in raw and corrected reads, together with the summary of overlaps and corrected data. Then, it reports the trimming information. In the end, it reports histograms for the unitigging process and a summary of contig lengths.
+
 **What intermediate steps generate informative output about the assembly?**
+
+The intermediate steps of quality checking and trimming generate useful information. For example, the read length histogram and overlap information can inform us of the general quality of the data that is being used.  
 
 **How many contigs do you expect? How many do you obtain?**
 
@@ -30,17 +34,28 @@ In the end, four contigs were found with the alignment through Canu. However, tw
 
 **What is the difference between a ‘contig’ and a ‘unitig’?**
 
+When assembling the genome, a de Bruijn graph is constructed using k-mers or an overlap graph using overlaps between reads. When assembling a contiguous sequence, there are some stretches that can only be assembled in one way, i. e. the nodes from the graph are only linked to two other nodes, except the first and last one, and they don't use the same k-mer or read more than once. These stretches form unitigs. Some other stretches can be assembled in more than one way, i. e. the nodes are linked to more than two other nodes, and the assembler settles on the path that is more likely. These stretches form contigs and may contain unitigs within.
+
+Thus, any contiguous sequence is a contig, and this sequence divided at points where there's an alternative path, such as repeats, forms various unitigs. In an ideal case, each chromosome would be assembled from one contig that is also only one unitig.
+
 **What is the difference between a ‘contig’ and a ‘scaffold’?**
 
-A contig is a contiguous sequence that has been reconstructed from overlapping reads in an assembly and thus has no gaps. A scaffold is a collection of contigs, of which their order and orientation is known due to paired reads, but there are gaps whose sequence we do not know between the contigs.
+A contig is a contiguous sequence that has been reconstructed from overlapping reads in an assembly and thus has no gaps. A scaffold is a collection of contigs, of which their order and orientation is known but there are gaps of known length but unknown sequence between the contigs. Contigs can be assembled into scaffolds if there are paired reads with one of the reads in one contig and the other one in a different one.
 
 **What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?**
 
+A k-mer is a sub-sequence of length k obtained from another sequence (a read). They are used to build the de Bruijn graphs for assembly. A small k-mer increases the chances of finding graphs with longer sequences, but the graphs will be more complicated and tangled, as repeats will be difficult to resolve (if the k-mer is smaller than the repeated sequence, the graph will get alternative paths). A big k-mer makes it easier to resolve repeats and to get graphs with less alternative pathways, but it might create disconnected subgraphs. The ideal length depends on the read length and depth, and also the complexity of the sequence.
+
 **Some assemblers can include a read-correction step before doing the assembly. What is this step doing?**
+
+The read correction step corrects the reads for possible sequencing errors. For a given position, the nucleotide that occurs more often is less likely to be an error, so the assembler takes all the reads that overlap and corrects them by using the consensus sequence. A trimming step might also be included, which removes anomalies such as adapters or chimeric sequences.
 
 **How different do different assemblers perform for the same data?**
 
-**Can you see any other letter appart from AGTC in your assembly? If so, what are those?**
+**Can you see any other letter apart from AGTC in your assembly? If so, what are those?**
+
+Using `grep`, we have found that there are no other letters apart from AGTC. However, FASTA files can have other letters such as N, that represents any nucleotide, or Y, that represents pyrimidines (T/C). The complete list of accepted letters and their meanings can be found [here](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=BlastHelp).
+
 
 ## Assembly evaluation
 
