@@ -12,6 +12,6 @@ Contact: nuria.garrigaalonso.5928@student.uu.se
 
 * **Results and discussion**: results, discussion about the results and conclusions.
 
-* **Analysis log**: information about the software used for different analyses, and daily log of the project. 
+* **Analysis log**: daily log of the project and information about the software used for different analyses. For any information about the software, check the links to the manuals and/or webpages listed here. 
 
 * **Lab questions**: questions from the lab manual and their corresponding answers.
