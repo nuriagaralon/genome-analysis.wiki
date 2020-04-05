@@ -7,7 +7,7 @@
 * **03/04/20**: Running **Circlator** on the contigs.
 * **04/04/20**: Checking **Gepard** dot plots of reference vs reference and new assembly vs new assembly. Contig tig00000059 showed a weird dot plot, so **blastn** of this contig against the nucleotide database was ran. Initially, since the size was similar to the phage Christel _et al._ had detected, I thought it was that, but the BLAST hits revealed it to be a PacBio synthetic sequence.
 * **04/04/20**: run **QUAST** on only tig4064 vs the reference genome.
-* **05/04/20**: rerun **QUAST** with `--gene-finding` 
+* **05/04/20**: rerun **QUAST** with `--gene-finding`. Previously it was run locally but this time we try using UPPMAX.
 
 ### Annotation
 
