@@ -4,8 +4,10 @@
 ### Assembly
 * **30/03/20**: Running **Canu** on PacBio raw reads for the assembly. 4 contigs were obtained. Two of them do not have enough coverage to be considered part of the genome. A third one has more coverage (`covStat=75.14`) but it is still very little compared to the last one (`covStat=5290.83`). This last contig has a sequence length of 2,563,357 nt, and it is suggested to be circular. 
 * **03/04/20**: Running **QUAST**, **MUMmer** and **Gepard** to assess assembly quality, comparing the Canu contigs to the reference genome (assembled by Christel _et al._). The plot indicates a large relocation in the genome, and it is likely due to the genome being circular and it not starting at the same spot as the reference genome.
-* **03/04/20**: Running **Circlator** on the contigs. 
+* **03/04/20**: Running **Circlator** on the contigs.
 * **04/04/20**: Checking **Gepard** dot plots of reference vs reference and new assembly vs new assembly. Contig tig00000059 showed a weird dot plot, so **blastn** of this contig against the nucleotide database was ran. Initially, since the size was similar to the phage Christel _et al._ had detected, I thought it was that, but the BLAST hits revealed it to be a PacBio synthetic sequence.
+* **04/04/20**: run **QUAST** on only tig4064 vs the reference genome.
+* **05/04/20**: rerun **QUAST** with `--gene-finding` 
 
 ### Annotation
 
