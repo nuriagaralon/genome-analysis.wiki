@@ -8,10 +8,15 @@
 * **04/04/20**: Checking **Gepard** dot plots of reference vs reference and new assembly vs new assembly. Contig tig00000059 showed a weird dot plot, so **blastn** of this contig against the nucleotide database was ran. Initially, since the size was similar to the phage Christel _et al._ had detected, I thought it was that, but the BLAST hits revealed it to be a PacBio synthetic sequence.
 * **04/04/20**: run **QUAST** on only tig4064 vs the reference genome.
 * **05/04/20**: rerun **QUAST** with `--gene-finding`. Previously it was run locally but this time we try using UPPMAX.
+* **06/04/20**: rerun **Circlator** because it did not work. This time it exits properly.
+* **06/04/20**: run **QUAST** on the Circlator output vs the reference genome. Creating relevant **Gepard** dot plots. It seems that the circularisation was successful but the translocation persists.
+* **07/04/20**: run **blastx** on the beginning of both the reference genome and the output from circlator: is the gene at the beginning the same? The first gene was not dnaA for the reference genome.
 
 ### Annotation
+* **08/04/20**: Run **Prokka** and **eggNOGmapper** on the assembly.
 
 ### Synteny
+* **08/04/20**: Pick sequences for synteny analysis: _Leptospirillum ferriphilum_ ML04 (out of curiosity), _Leptospirillum ferrooxidans_, _Thermodesulfovibrio yellowstonii_ (2Mbp) and _Nitrospira defluvii_ (4Mbp).
 
 ## 2. Differential expression analysis
 
@@ -21,13 +26,15 @@
 |:--------:|:-----:|:-----------:|:---------------:|
 | Canu | [man](https://canu.readthedocs.io/en/latest/index.html) | UPPMAX v1.8 | Correction and trimming of PacBio reads, genome assembly |
 | Circlator | [web](https://sanger-pathogens.github.io/circlator/) - [man](https://github.com/sanger-pathogens/circlator/wiki) | UPPMAX v1.5.5 | Circularisation of the assembly |
+| eggNOGmapper | [man](https://github.com/eggnogdb/eggnog-mapper/wiki/eggNOG-mapper-v2) | [Online server](http://eggnog-mapper.embl.de/) | Functional annotation |
 | Gepard| [web](http://cube.univie.ac.at/gepard) | Locally v1.40 | Assembly vs Reference dot plot |
 | MUMmer| [man](http://mummer.sourceforge.net/manual/) | UPPMAX v3.23 | Assembly vs Reference dot plot |
+| Prokka| [man](https://github.com/tseemann/prokka) | UPPMAX v1.12 | Genome annotation |
 | QUAST | [man](http://quast.sourceforge.net/docs/manual.html) | Locally v5.0.2 | Assembly evaluation |
-| BLAST | [web](https://blast.ncbi.nlm.nih.gov/Blast.cgi) - [man](https://www.ncbi.nlm.nih.gov/books/NBK279690/) | UPPMAX v2.9.0+ | Contig verification.
+| BLAST | [web](https://blast.ncbi.nlm.nih.gov/Blast.cgi) - [man](https://www.ncbi.nlm.nih.gov/books/NBK279690/) | UPPMAX v2.9.0+ | Contig verification. |
 
 ## Other software
 * **GitHub** was used for version control on the code and to store this wiki with analysis information.
 * **ssh** was used to connect to UPPMAX
 * **grep** was used to check outputs (for example, to find how many contigs were present in Canu's output)
-* **awk** was used to handle FASTA files (for example, to separate multi-FASTA files into multiple single FASTA files)
+* **awk** was used to handle FASTA files (for example, to separate multi-FASTA files into multiple single FASTA files) and summarise BLAST outputs.
