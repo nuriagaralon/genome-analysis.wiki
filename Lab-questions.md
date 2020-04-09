@@ -65,27 +65,11 @@ If we add the sequence length of the contigs from longest to shortest and stop w
 
 **How does your assembly compare with the reference assembly? What can have caused the differences?**
 
-The dot plots indicate a large translocation and part of the genome is duplicated. This is likely because the genome is circular, so the assemblies do not start at the same point, and my assembly probably has the same sequence at the beginning and the end.
+The dot plots indicate a large translocation and part of the genome is duplicated. This is likely because the genome is circular, so the assemblies do not start at the same point, and my assembly probably has the same sequence at the beginning and the end. The duplication disappeared after the circularisation with Circlator.
 
 **Why do you think your assembly is better/worse than the public one?**
 
-**When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected? Does that mean your assembly is bad? Why?**
-
-## Binning
-
-**Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?**
-
-**Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins. Do the numbers add up? Is this expected? What does it mean?**
-
-## Binning evaluation
-
-**How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and contamination of your genomes?**
-
-**What is the difference between the estimates of “contamination” and “heterogeneity”?**
-
-**How precise are the taxonomic ID’s you initially got?**
-
-**Is it useful to have a rough ID of your assembled genome? Why?**
+There doesn't seem to be a big difference between assemblies, as the dot plots were fine. Prokaryotic genomes are small and easy to assemble as they do not have repeats that are very long, and thus the assemblies are equal in spite of using different software. If I had to highlight a difference, it would be that the duplication/overlap in my assembly was eliminated by Circlator so maybe the quality is slightly higher in my assembly. However, the public assembly assembled the phage sequence which might also be interesting.
 
 ## Annotation
 
@@ -105,18 +89,21 @@ The dot plots indicate a large translocation and part of the genome is duplicate
 
 **How relevant is the output format that you choose?**
 
+It is relevant, as the visualisation software require a specific format for the input file. For example, Circoletto requires a pairwise alignment, while ACT requires tab separated values.
+
 **How do the resulting hits vary when you change the minimum e-value?**
+
+The e-value is the probability that the result was observed by chance and not homology. The larger the e-value, the less likely that the synteny observed in the plot is biologically significant. Large e-values are more likely to appear when shorter stretches of sequence are aligned.
+
+Thus, when changing the minimum e-value (or the maximum one, in this case, as an e-value closer to 0 is better), this removes the hits that could have happened by chance. The stricter this e-value range is, the less hits there are. However, if this measure is too stringent, it might also remove biologically relevant hits.
 
 **How is the alignment score calculated?**
 
+
+
 **How important is the number of threads when you blast against a database, or against a particular sequence?**
 
-## Phylogenetic placement
-**How precise are the taxonomic ID’s you got?**
-
-**How could you improve them?**
-
-**What are the implications of erroneous IDs to the analyses?**
+A higher number of threads allows BLAST to run jobs in parallel, so it can process data in a faster way. It thus reduces the running time of the BLAST job. This is specially effective when blasting against a database as it can perform multiple comparisons at the same time. Unless the sequence is extremely long, using multiple threads when blasting against a sequence might not reduce the time significantly.
 
 ## Mapping
 
@@ -165,5 +152,3 @@ The dot plots indicate a large translocation and part of the genome is duplicate
 **Do you need a normalization step? What would you normalize against? Does DESeq do it?**
 
 **What would you do to increase the statistical power of your expression analysis?**
-
-**In the metagenomics project, ​ the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data?**
