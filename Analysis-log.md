@@ -17,6 +17,7 @@
 
 ### Synteny
 * **08/04/20**: Pick sequences for synteny analysis: _Leptospirillum ferriphilum_ ML04 (out of curiosity), _Leptospirillum ferrooxidans_, _Thermodesulfovibrio yellowstonii_ (2Mbp) and _Nitrospira defluvii_ (4Mbp).
+* **09/04/20**: Synteny analysis using **blastn**, and visualisation on **ACT** and **Circoletto**
 
 ## 2. Differential expression analysis
 
@@ -24,14 +25,16 @@
 
 | Software | Links | Run details |  Analysis       |
 |:--------:|:-----:|:-----------:|:---------------:|
+| Artemis | [web](http://sanger-pathogens.github.io/Artemis/) - [man](https://github.com/sanger-pathogens/Artemis)| Locally v18.1.0 | Genome and synteny visualisation |
 | Canu | [man](https://canu.readthedocs.io/en/latest/index.html) | UPPMAX v1.8 | Correction and trimming of PacBio reads, genome assembly |
 | Circlator | [web](https://sanger-pathogens.github.io/circlator/) - [man](https://github.com/sanger-pathogens/circlator/wiki) | UPPMAX v1.5.5 | Circularisation of the assembly |
-| eggNOGmapper | [man](https://github.com/eggnogdb/eggnog-mapper/wiki/eggNOG-mapper-v2) | [Online server](http://eggnog-mapper.embl.de/) | Functional annotation |
+|Circoletto| [info](http://tools.bat.infspire.org/circoletto/#info) | [Online v07.09.16](http://tools.bat.infspire.org/circoletto/) | Synteny visualisation |
+| eggNOGmapper | [man](https://github.com/eggnogdb/eggnog-mapper/wiki/eggNOG-mapper-v2) | [Online v2.0.0](http://eggnog-mapper.embl.de/) | Functional annotation |
 | Gepard| [web](http://cube.univie.ac.at/gepard) | Locally v1.40 | Assembly vs Reference dot plot |
 | MUMmer| [man](http://mummer.sourceforge.net/manual/) | UPPMAX v3.23 | Assembly vs Reference dot plot |
 | Prokka| [man](https://github.com/tseemann/prokka) | UPPMAX v1.12 | Genome annotation |
 | QUAST | [man](http://quast.sourceforge.net/docs/manual.html) | Locally v5.0.2 | Assembly evaluation |
-| BLAST | [web](https://blast.ncbi.nlm.nih.gov/Blast.cgi) - [man](https://www.ncbi.nlm.nih.gov/books/NBK279690/) | UPPMAX v2.9.0+ | Contig verification. |
+| BLAST | [web](https://blast.ncbi.nlm.nih.gov/Blast.cgi) - [man](https://www.ncbi.nlm.nih.gov/books/NBK279690/) | UPPMAX v2.9.0+ | Contig verification, synteny analysis |
 
 ## Other software
 * **GitHub** was used for version control on the code and to store this wiki with analysis information.
