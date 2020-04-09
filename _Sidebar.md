@@ -3,6 +3,7 @@
 1. [Genome Assembly](https://github.com/nuriagaralon/genome-analysis/wiki/1.-Genome-Assembly)
    * [Genome Assembly](https://github.com/nuriagaralon/genome-analysis/wiki/1.-Genome-Assembly#genome-assembly)
    * [Assembly evaluation](https://github.com/nuriagaralon/genome-analysis/wiki/1.-Genome-Assembly#assembly-evaluation)
+   * [Extra: Assembly refinement](https://github.com/nuriagaralon/genome-analysis/wiki/1.-Genome-Assembly#extra-assembly-refinement)
    * [Annotation](https://github.com/nuriagaralon/genome-analysis/wiki/1.-Genome-Assembly#annotation)
    * [Synteny comparison](https://github.com/nuriagaralon/genome-analysis/wiki/1.-Genome-Assembly#synteny-comparison)
 2. [Differential expression analysis](https://github.com/nuriagaralon/genome-analysis/wiki/2.-Differential-expression-analysis)
@@ -12,3 +13,4 @@
    * [Differential expression analysis](https://github.com/nuriagaralon/genome-analysis/wiki/2.-Differential-expression-analysis#differential-expression-analysis)
 * [Analysis log](https://github.com/nuriagaralon/genome-analysis/wiki/Analysis-log)
 * [Lab questions](https://github.com/nuriagaralon/genome-analysis/wiki/Lab-questions)
+* [References](https://github.com/nuriagaralon/genome-analysis/wiki/References)
