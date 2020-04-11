@@ -52,6 +52,8 @@ The read correction step corrects the reads for possible sequencing errors. For 
 
 **How different do different assemblers perform for the same data?**
 
+In this project, only Canu was used for the assembly. SPAdes was also used as a reassembly tool within Circlator, but the reads were selected beforehand based on the Canu assembly. The authors of the original work used HGAP3. All of them provided similar assembled sequences. The main differences are found between Canu and HGAP3, where they started the genomic contig at different points (as it is circular it does not matter) and HGAP3 also separated a contig with a phage, which Canu did not assemble. It is likely that the assemblers performed very similarly because in bacterial genomes there are no large stretches of repeats that would require the assembler to make a decision. For example, Canu assembled 7 unitigs which formed 4 contigs.
+
 **Can you see any other letter apart from AGTC in your assembly? If so, what are those?**
 
 Using `grep`, we have found that there are no other letters apart from AGTC. However, FASTA files can have other letters such as N, that represents any nucleotide, or Y, that represents pyrimidines (T/C). The complete list of accepted letters and their meanings can be found [here](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=BlastHelp).
@@ -99,7 +101,7 @@ Thus, when changing the minimum e-value (or the maximum one, in this case, as an
 
 **How is the alignment score calculated?**
 
-
+When aligning two sequences with BLAST, the alignment score is calculated by assigning a positive score when two letters match and negative when they do not, and then adding the scores over the length of that particular alignment. For nucleotide sequences, BLAST adds +2 for every aligned pair of identical nucleotides, -3 for nonidentical aligned nucleotides and a gap-creation penalty. The explanation can be found [here](https://www.ncbi.nlm.nih.gov/books/NBK1734/).
 
 **How important is the number of threads when you blast against a database, or against a particular sequence?**
 
