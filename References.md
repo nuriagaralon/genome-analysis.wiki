@@ -8,6 +8,9 @@ Zhang X, Liu X, Yang F, Chen L. 2018. Pan-Genome Analysis Links the Hereditary V
 
 Inferring synteny between genome assemblies: a systematic evaluation | BMC Bioinformatics | Full Text. WWW document: https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-018-2026-4. Accessed 9 April 2020.
 
+Isenbarger TA, Carr CE, Johnson SS, Finney M, Church GM, Gilbert W, Zuber MT, Ruvkun G. 2008. The Most Conserved Genome Segments for Life Detection on Earth and Other Planets. Origins of Life and Evolution of Biospheres 38: 517–533.
+
+
 # Others
 These forums were used for specific help for errors and writing commands or code.
 
