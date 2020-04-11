@@ -77,13 +77,25 @@ There doesn't seem to be a big difference between assemblies, as the dot plots w
 
 **What types of features are detected by the software? Which ones are more reliable a priori?**
 
+Prokka detects coding regions (CDS), RNAs (rRNA, tRNA, tmRNA), signal peptides and repeat regions. The sequences likely to be more reliable are those for rRNA and tRNA, as they are sequences which are widely conserved among bacterial species (Isenbarger et al. 2008). The coding regions should also be quite reliable as there are no introns in bacteria.
+
 **How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?**
+
+The comparison between the project and the article can be found [here](https://github.com/nuriagaralon/genome-analysis/wiki/1.-Genome-Assembly#annotation). The difference is mainly in the detected coding regions and the coding regions with structural prediction. The difference in coding region prediction might be because of a difference in the used database, as a custom database specific to the _Leptospirillum_ genus was constructed in the article. 
 
 **Why is it more difficult to do the functional annotation in eukaryotic genomes?**
 
+The main reason is the existence of introns and exons. Functional annotation in eukaryotes would have to accurately predict all introns and also all the alternative splicing of each gene. Compared to prokaryotic genomes where the CDS corresponds to the translated protein, all the different possibilities in eukaryotic genomes increase the difficulty of the annotation. It is therefore almost required to use the transcriptome for functional annotation in eukaryotic genomes, to know which splicing variants exist for each gene.
+
 **How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?**
 
+There are 1080 genes annotated as hypothetical protein. Prokka found a coding sequence there and annotated it structurally, but could not perform a functional annotation as it did not find a homologous gene with a known function in the database it searched. It could be because the gene is not present in the used database, or because the protein product has not been characterised for its function.
+
+To solve this problem we could try to create a custom database as it was done in the article. However, Christel _et al._ also annotated many hypothetical proteins. It is likely that there are a lot of proteins with unknown function in this genome since _L. ferriphilum_ is an organism that lives in a specific niche and it is not that well studied. Thus, the only method left would be to study the protein products: either experimentally or by structural prediction, such as homology modeling.
+
 **How can you evaluate the quality of the obtained functional annotation?**
+
+It is difficult to evaluate the quality of a functional annotation without checking experimentally. One way would be to map the transcriptome to the genome, though that would mostly evaluate the quality of structural annotation. Another option would be to combine annotations from different software and see whether there is consensus between them or not.
 
 **How comparable are the results obtained from two different structural annotation softwares?**
 
