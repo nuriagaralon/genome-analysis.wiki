@@ -15,3 +15,5 @@ Contact: nuria.garrigaalonso.5928@student.uu.se
 * **Analysis log**: daily log of the project and information about the software used for different analyses. For any information about the software, check the links to the manuals and/or webpages listed here. 
 
 * **Lab questions**: questions from the lab manual and their corresponding answers.
+
+* **References**: all references used throughout the wiki
