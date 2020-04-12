@@ -2,7 +2,11 @@
 
 **What is the structure of a FASTQ file?**
 
+FASTQ files are text files that store sequence data and its quality Phred score. They can contain more than one sequence. Each sequence will have four lines: a header that starts with @ followed by the sequence identifier; the nucleotide or protein sequence; a header that starts with + optionally followed by the same sequence identifier; and the quality scores associated to each nucleotide or amino acid.
+
 **How is the quality of the data stored in the FASTQ files? How are paired reads identified?**
+
+The quality of the data is stored as specific ASCII characters which are encoded Phred scores, one character per nucleotide. The Phred score indicates the probability that the base was assigned correctly, which increases the higher the Phred score is. In the case of paired reads, the reverse reads are found in a second file in the same order as the first file, and the same headers.
 
 **How is the quality of your data?**
 
