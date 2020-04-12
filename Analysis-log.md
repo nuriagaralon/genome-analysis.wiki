@@ -21,20 +21,29 @@
 
 ## 2. Differential expression analysis
 
+## Quality check and preprocessing
+* **12/04/20**: Quality check of reads with **FastQC** and evaluation with **MultiQC**
+* **12/04/20**: Read trimming with **Trimmomatic** and the parameters used for the paper. However, only one set of paired reads is trimmed as the reads are trimmed and available already. They will be quality checked to see if they can be used.
+* **12/04/20**: Quality check of trimmed reads (the ones I trimmed).
+
 # Used software
 
 | Software | Links | Run details |  Analysis       |
 |:--------:|:-----:|:-----------:|:---------------:|
 | Artemis | [web](http://sanger-pathogens.github.io/Artemis/) - [man](https://github.com/sanger-pathogens/Artemis)| Locally v18.1.0 | Genome and synteny visualisation |
+| BLAST | [web](https://blast.ncbi.nlm.nih.gov/Blast.cgi) - [man](https://www.ncbi.nlm.nih.gov/books/NBK279690/) | UPPMAX v2.9.0+ | Contig verification, synteny analysis |
 | Canu | [man](https://canu.readthedocs.io/en/latest/index.html) | UPPMAX v1.8 | Correction and trimming of PacBio reads, genome assembly |
 | Circlator | [web](https://sanger-pathogens.github.io/circlator/) - [man](https://github.com/sanger-pathogens/circlator/wiki) | UPPMAX v1.5.5 | Circularisation of the assembly |
 |Circoletto| [info](http://tools.bat.infspire.org/circoletto/#info) | [Online v07.09.16](http://tools.bat.infspire.org/circoletto/) | Synteny visualisation |
 | eggNOGmapper | [man](https://github.com/eggnogdb/eggnog-mapper/wiki/eggNOG-mapper-v2) | [Online v2.0.0](http://eggnog-mapper.embl.de/) | Functional annotation |
+| FastQC| [web](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) - [man](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/) | UPPMAX v0.11.8 | Illumina reads Quality Check |
 | Gepard| [web](http://cube.univie.ac.at/gepard) | Locally v1.40 | Assembly vs Reference dot plot |
+|MultiQC| [web](https://multiqc.info/) - [man](https://multiqc.info/docs/#running-multiqc) | UPPMAX v1.8 | Summary of quality analyses for all reads |
 | MUMmer| [man](http://mummer.sourceforge.net/manual/) | UPPMAX v3.23 | Assembly vs Reference dot plot |
 | Prokka| [man](https://github.com/tseemann/prokka) | UPPMAX v1.12 | Genome annotation |
 | QUAST | [man](http://quast.sourceforge.net/docs/manual.html) | Locally v5.0.2 | Assembly evaluation |
-| BLAST | [web](https://blast.ncbi.nlm.nih.gov/Blast.cgi) - [man](https://www.ncbi.nlm.nih.gov/books/NBK279690/) | UPPMAX v2.9.0+ | Contig verification, synteny analysis |
+|Trimmomatic| [man](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) | UPPMAX v0.36 | Trimming Illumina reads |
+
 
 ## Other software
 * **GitHub** was used for version control on the code and to store this wiki with analysis information.
