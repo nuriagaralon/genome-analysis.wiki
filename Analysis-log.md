@@ -25,6 +25,8 @@
 * **12/04/20**: Quality check of reads with **FastQC** and evaluation with **MultiQC**
 * **12/04/20**: Read trimming with **Trimmomatic** and the parameters used for the paper. However, only one set of paired reads is trimmed as the reads are trimmed and available already. They will be quality checked to see if they can be used.
 * **12/04/20**: Quality check of trimmed reads (the ones I trimmed).
+* **16/04/20**: Quality check of trimmed reads (the ones available). The reads I trimmed and these are comparable, so we will make use of the already available data.
+* **16/04/20**: Mapping the reads to the assembly using **BWA** and pipe it into **SAMtools** to generate a `.bam` file for each of the runs (using the paired reads output from **Trimmomatic**).
 
 # Used software
 
@@ -32,6 +34,7 @@
 |:--------:|:-----:|:-----------:|:---------------:|
 | Artemis | [web](http://sanger-pathogens.github.io/Artemis/) - [man](https://github.com/sanger-pathogens/Artemis)| Locally v18.1.0 | Genome and synteny visualisation |
 | BLAST | [web](https://blast.ncbi.nlm.nih.gov/Blast.cgi) - [man](https://www.ncbi.nlm.nih.gov/books/NBK279690/) | UPPMAX v2.9.0+ | Contig verification, synteny analysis |
+| BWA | [man](http://bio-bwa.sourceforge.net/bwa.shtml) | UPPMAX v0.7.17 | Mapping RNA reads |
 | Canu | [man](https://canu.readthedocs.io/en/latest/index.html) | UPPMAX v1.8 | Correction and trimming of PacBio reads, genome assembly |
 | Circlator | [web](https://sanger-pathogens.github.io/circlator/) - [man](https://github.com/sanger-pathogens/circlator/wiki) | UPPMAX v1.5.5 | Circularisation of the assembly |
 |Circoletto| [info](http://tools.bat.infspire.org/circoletto/#info) | [Online v07.09.16](http://tools.bat.infspire.org/circoletto/) | Synteny visualisation |
@@ -42,11 +45,13 @@
 | MUMmer| [man](http://mummer.sourceforge.net/manual/) | UPPMAX v3.23 | Assembly vs Reference dot plot |
 | Prokka| [man](https://github.com/tseemann/prokka) | UPPMAX v1.12 | Genome annotation |
 | QUAST | [man](http://quast.sourceforge.net/docs/manual.html) | Locally v5.0.2 | Assembly evaluation |
+| SAMtools | [man](http://www.htslib.org/doc/samtools.html) | UPPMAX v1.10 | Handling read mapping files |
 |Trimmomatic| [man](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) | UPPMAX v0.36 | Trimming Illumina reads |
 
 
 ## Other software
 * **GitHub** was used for version control on the code and to store this wiki with analysis information.
 * **ssh** was used to connect to UPPMAX
+* **bash** was used as a language to execute commands in different ways
 * **grep** was used to check outputs (for example, to find how many contigs were present in Canu's output)
 * **awk** was used to handle FASTA files (for example, to separate multi-FASTA files into multiple single FASTA files) and summarise BLAST outputs.
