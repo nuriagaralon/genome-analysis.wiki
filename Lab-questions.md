@@ -10,13 +10,18 @@ The quality of the data is stored as specific ASCII characters which are encoded
 
 **How is the quality of your data?**
 
-For DNA data, the quality was poor, as Canu required the `stopOnReadQuality=false` to run. For the RNA data, the quality was also not good before trimming, as 
-
+For DNA data, the quality was poor, as Canu required the `stopOnReadQuality=false` to run. For the RNA data, the quality was also not good before trimming, as there were adapters present and some bases had low Phred scores. The data became better after trimming, as both these aspects improved. However, the GC content difference between continuous cultures and leaching cultures is concerning.
 
 **What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?**
 
+In case of the RNA, it could be due to different genes with different GC content being expressed differentially between the two situations, but it is more likely to be contamination from other RNA. It could cause problems such as orthologs from other species mapping to the assembly.  
+
 ## Reads preprocessing
 **How many reads have been discarded after trimming?**
+
+In the [report](https://github.com/nuriagaralon/genome-analysis/blob/master/analyses/01_genome_assembly/01_assembly_canu/lferriphilum.report) from Canu, we find that the input was 215276 reads, of which the trimming step received 10399, which became 8804.
+
+In Trimmomatic, for ERR2036629, a 10.24% of the reads were discarded. We can assume that it would be similar in other runs, at least the ones that correspond to the same type of culture, since they had similar values in the first quality check.
 
 **How can this affect your future analyses and results?**
 
