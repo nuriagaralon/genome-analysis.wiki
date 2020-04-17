@@ -77,7 +77,7 @@ The initial, tentative time plan can be seen in Fig. 4. Some extra analyses migh
 | 30/03-05/04 | Finish project plan, Assembly (1.1, 1.2, 1.3)      | Project plan          |
 | 06-12/04    | Annotation (1.4, 1.5) and Synteny (1.6)            |                       |
 |  13-19/04   | RNAseq pre-processing and quality (2.1, 2.2, 2.3)  | Assembly + Annotation |
-|  20-16/04   | Mapping and aligning (2.4)                         |                       |
+|  20-26/04   | Mapping and aligning (2.4)                         |                       |
 | 27/04-03/05 | Read counting (2.5) and diff. expr. analysis (2.6) | Comparative genomics  |
 | 04-10/05    | Differential expression analysis (2.6)             | RNA mapping           |
 | 11-17/05    |                                                    |                       |
