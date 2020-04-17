@@ -26,6 +26,8 @@
 * **12/04/20**: Read trimming with **Trimmomatic** and the parameters used for the paper. However, only one set of paired reads is trimmed as the reads are trimmed and available already. They will be quality checked to see if they can be used.
 * **12/04/20**: Quality check of trimmed reads (the ones I trimmed).
 * **16/04/20**: Quality check of trimmed reads (the ones available). The reads I trimmed and these are comparable, so we will make use of the already available data.
+
+## Mapping
 * **16/04/20**: Mapping the reads to the assembly using **BWA** and pipe it into **SAMtools** to generate a `.bam` file for each of the runs (using the paired reads output from **Trimmomatic**).
 
 # Used software
