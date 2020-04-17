@@ -10,6 +10,9 @@ The quality of the data is stored as specific ASCII characters which are encoded
 
 **How is the quality of your data?**
 
+For DNA data, the quality was poor, as Canu required the `stopOnReadQuality=false` to run. For the RNA data, the quality was also not good before trimming, as 
+
+
 **What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?**
 
 ## Reads preprocessing
