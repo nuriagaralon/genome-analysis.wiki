@@ -25,9 +25,14 @@ In Trimmomatic, for ERR2036629, a 10.24% of the reads were discarded. We can ass
 
 **How can this affect your future analyses and results?**
 
+The results will improve. The reads with low quality scores might have mistakes in base calling so they will probably not align well or align in a completely different place in the genome. Thus, if low quality reads are removed, it is less likely that the reads map in an incorrect section of the genome.
+
 **How is the quality of your data after trimming?**
 
+After Trimming the RNA data with Trimmomatic, the adapters disappeared and the Phred scores were high enough. 
+
 **What do the `LEADING`, `TRAILING` and `SLIDINGWINDOW` options do?**
+The `LEADING` option trims bases at the start of a read if they are below a certain quality threshold, the `TRAILING` option does the same but from the end of a read, and the `SLIDINGWINDOW` option will pass a sliding window of set length from the beginning of the read and once the overall quality of the window falls below a certain threshold it will stop and trim the rest of the read.
 
 ## Genome and Metagenome Assembly
 **What information can you get from the plots and reports given by the assembler (if you get any)?**
@@ -103,7 +108,7 @@ The main reason is the existence of introns and exons. Functional annotation in 
 
 There are 1080 genes annotated as hypothetical protein. Prokka found a coding sequence there and annotated it structurally, but could not perform a functional annotation as it did not find a homologous gene with a known function in the database it searched. It could be because the gene is not present in the used database, or because the protein product has not been characterised for its function.
 
-To solve this problem we could try to create a custom database as it was done in the article. However, Christel _et al._ also annotated many hypothetical proteins. It is likely that there are a lot of proteins with unknown function in this genome since _L. ferriphilum_ is an organism that lives in a specific niche and it is not that well studied. Thus, the only method left would be to study the protein products: either experimentally or by structural prediction, such as homology modeling.
+To solve this problem we could try to create a custom database as it was done in the article. However, Christel _et al._ also annotated many hypothetical proteins. It is likely that there are a lot of proteins with unknown function in this genome since _L. ferriphilum_ is an organism that lives in a specific niche and it is not that well studied. It would be good to study these hypothetical proteins further: were they annotated as hypothetical because the homology search found no homologous proteins or because it found other hypothetical proteins? In the latter case, we might have a higher degree of confidence that this protein exists. Nevertheless, it is probably not possible to determine the function without studying the protein product: either experimentally or by structural prediction, such as homology modeling.
 
 **How can you evaluate the quality of the obtained functional annotation?**
 
@@ -135,7 +140,11 @@ A higher number of threads allows BLAST to run jobs in parallel, so it can proce
 
 **What percentage of your reads map back to your contigs? Why do you think that is?**
 
+It depends on the sample, as can be seen [here](). For chemostat cultures, around 99% of the reads mapped back to the contig, while for bioleaching cultures only around 70% did. It could be that bioleaching cultures have contamination and thus the reads correspond to diferent species' RNA. But it is intriguing that both biological replication have
+
 **What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?**
+
+There are two main reasons why this can happen. First, if a read maps to multiple places in a genome. This can occur if the gene is duplicated or if it is repeated. Then, if the distance between two bases on the read is not the same in the genome. For example, if there is a deletion in the reference genome compared to the reads, the read will be clipped. These problems will usually not happen in prokaryotes, but in the case of eukaryotes, since there are introns in the genome that are probably not in the reads, these issues will be the norm. 
 
 **What percentage of reads map to genes?**
 
