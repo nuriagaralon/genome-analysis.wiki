@@ -22,22 +22,22 @@
 
 ## 2. Differential expression analysis
 
-## Quality check and preprocessing
+### Quality check and preprocessing
 * **12/04/20**: Quality check of reads with **FastQC** and evaluation with **MultiQC**
 * **12/04/20**: Read trimming with **Trimmomatic** and the parameters used for the paper. However, only one set of paired reads is trimmed as the reads are trimmed and available already. They will be quality checked to see if they can be used.
 * **12/04/20**: Quality check of trimmed reads (the ones I trimmed).
 * **16/04/20**: Quality check of trimmed reads (the ones available). The reads I trimmed and these are comparable, so we will make use of the already available data.
 
-## Mapping
+### Mapping
 * **16/04/20**: Mapping the reads to the assembly using **BWA** and pipe it into **SAMtools** to generate a `.bam` file for each of the runs (using the paired reads output from **Trimmomatic**).
 * **22/04/20**: Extracting the mapping statistics using **SAMtools**. 
 * **22/04/20**: The statistics were identical between the technical replicates, so a **python script** was written and executed to compare the reads among themselves. The reads in the technical replicates were identical, so to save space and running time further analyses would be conducted in only half of the files. If kept, it might also bias further analyses, as we would be analysing double the data we actually have.
 
-## Read counting
+### Read counting
 * **23/04/20**: Reads that mapped to CDS were counted using **HTSeq**
 * **28/04/20**: Analysis of mapped reads using **R**: what percentage of the reads maps? What percentage maps to CDS?
 
-## Differential expression analysis
+### Differential expression analysis
 * **24/04/20**: Loading differential expression data into **R**
 * **25/04/20**: Initial analysis using **DESeq2**
 
