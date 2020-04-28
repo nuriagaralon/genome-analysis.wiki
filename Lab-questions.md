@@ -140,7 +140,7 @@ A higher number of threads allows BLAST to run jobs in parallel, so it can proce
 
 **What percentage of your reads map back to your contigs? Why do you think that is?**
 
-It depends on the sample, as can be seen [here](). For chemostat cultures, around 99% of the reads mapped back to the contig, while for bioleaching cultures only around 70% did. It could be that bioleaching cultures have contamination and thus the reads correspond to diferent species' RNA. But it is intriguing that both biological replication have
+It depends on the sample, as can be seen [here](). For chemostat cultures, around 99% of the reads mapped back to the contig, while for bioleaching cultures only around 70% did. It could be that bioleaching cultures have contamination and thus the reads correspond to different species' RNA. But it is intriguing that both biological replications for the bioleaching cultures have the same percentage. 
 
 **What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?**
 
@@ -148,11 +148,14 @@ There are two main reasons why this can happen. First, if a read maps to multipl
 
 **What percentage of reads map to genes?**
 
+
 **How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?**
 
 **What do you interpret from your read coverage differences across the genome?**
 
 **Do you see big differences between replicates?**
+
+There are no big differences between biological replicates, as the values are all around the same order of magnitude. However, the technical replicates are identical to one another, which suggests that they are actually not replicates but the same sequences. Thus, further analyses will be conducted by one set of technical replicates only.
 
 ## Post-mapping analyses
 
