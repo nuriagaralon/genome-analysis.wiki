@@ -32,6 +32,7 @@ The results will improve. The reads with low quality scores might have mistakes 
 After Trimming the RNA data with Trimmomatic, the adapters disappeared and the Phred scores were high enough. 
 
 **What do the `LEADING`, `TRAILING` and `SLIDINGWINDOW` options do?**
+
 The `LEADING` option trims bases at the start of a read if they are below a certain quality threshold, the `TRAILING` option does the same but from the end of a read, and the `SLIDINGWINDOW` option will pass a sliding window of set length from the beginning of the read and once the overall quality of the window falls below a certain threshold it will stop and trim the rest of the read.
 
 ## Genome and Metagenome Assembly
@@ -144,14 +145,19 @@ It depends on the sample, as can be seen [here](). For chemostat cultures, aroun
 
 **What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?**
 
-There are two main reasons why this can happen. First, if a read maps to multiple places in a genome. This can occur if the gene is duplicated or if it is repeated. Then, if the distance between two bases on the read is not the same in the genome. For example, if there is a deletion in the reference genome compared to the reads, the read will be clipped. These problems will usually not happen in prokaryotes, but in the case of eukaryotes, since there are introns in the genome that are probably not in the reads, these issues will be the norm. 
+There are two main reasons why this can happen. First, if a read maps to multiple places in a genome. This can occur if the gene is duplicated or if it is repeated. Then, if the distance between two bases on the read is not the same in the genome. For example, if there is a deletion in the reference genome compared to the reads, the read will be clipped. These problems will usually not happen in prokaryotes, but in the case of eukaryotes, since there are introns in the genome that are probably not in the reads, these issues will be the norm. If the reads do not map at all, it could be that the sample is contaminated with other species' RNA. 
 
 **What percentage of reads map to genes?**
 
+A summary table for all the results can be seen [here](). The results range around 4% for chemostat cultures and around 35% for mineral cultures. However, chemostat cultures had a lot of reads that were deemed of too low quality by HTSeq to count, so by taking those into account and redoing the calculations, we see that all samples have 36 to 49% of the reads mapping to genes. There are also some reads that are ambiguous, reads that mapped to more than one gene (around 100 to 200 thousand for chemostat cultures and around 1.4 million for bioleaching cultures), which were not counted in these percentages.
 
 **How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?**
 
+This can also be seen in the [summary table](). The results are around 40% for chemostat cultures and around 10% for bioleaching cultures. The most likely reason for this is that they are mapping to RNA genes, as in the HTSeq only reads mapping to CDS were counted. It would be logical if the rRNA comprised a large part of these reads, but according to the [protocol](https://support.illumina.com/content/dam/illumina-support/documents/documentation/chemistry_documentation/samplepreps_truseq/truseq-stranded-total-rna-workflow/truseq-stranded-total-rna-workflow-reference-1000000040499-00.pdf) used to obtain the RNA, this rRNA was depleted. It could be that this ribo-depletion did not work well in the chemostat cultures. Another part of these reads would be other RNAs like tRNAs or tmRNAs.
+
 **What do you interpret from your read coverage differences across the genome?**
+
+The coverage differs across the genome because we are dealing with expression data. Thus, the genes that are more expressed in the conditions of the experiment will have a higher coverage than the ones that are less expressed.
 
 **Do you see big differences between replicates?**
 
@@ -161,15 +167,13 @@ There are no big differences between biological replicates, as the values are al
 
 **What is the structure of a SAM file, and how does it relate to a BAM file?**
 
+A SAM file consists of tab separated values. It has a header with 11 mandatory fields, where each line starts with `@`, and an alignment, where the mapped data is stored. A BAM file is the binary equivalent to a SAM file, which means that it contains the same data but it is more compressed and only readable by computers. 
+
 **What is the structure of vcf and bcf files?**
 
-**How many SNPs and INDELs do you get?**
-
-**How is the quality of those variants?**
+A vcf or variant call format stores gene sequence variation. It consists in a header where lines start with `#` or `##`, and the variant information in 8 mandatory tab separated columns. A bcf file is the binary equivalent.
 
 **What is the difference between the variant quality, the mapping quality and the fastq quality?**
-
-**How are these variants distributed along the genome?**
 
 ## Read counting
 
