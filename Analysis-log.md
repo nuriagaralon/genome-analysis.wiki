@@ -14,6 +14,7 @@
 
 ### Annotation
 * **08/04/20**: Run **Prokka** and **eggNOGmapper** on the assembly.
+* **27/04/20**: Initial comparison between both annotations using **R**
 
 ### Synteny
 * **08/04/20**: Pick sequences for synteny analysis: _Leptospirillum ferriphilum_ ML04 (out of curiosity), _Leptospirillum ferrooxidans_, _Thermodesulfovibrio yellowstonii_ (2Mbp) and _Nitrospira defluvii_ (4Mbp).
@@ -29,6 +30,16 @@
 
 ## Mapping
 * **16/04/20**: Mapping the reads to the assembly using **BWA** and pipe it into **SAMtools** to generate a `.bam` file for each of the runs (using the paired reads output from **Trimmomatic**).
+* **22/04/20**: Extracting the mapping statistics using **SAMtools**. 
+* **22/04/20**: The statistics were identical between the technical replicates, so a **python script** was written and executed to compare the reads among themselves. The reads in the technical replicates were identical, so to save space and running time further analyses would be conducted in only half of the files. If kept, it might also bias further analyses, as we would be analysing double the data we actually have.
+
+## Read counting
+* **23/04/20**: Reads that mapped to CDS were counted using **HTSeq**
+* **28/04/20**: Analysis of mapped reads using **R**: what percentage of the reads maps? What percentage maps to CDS?
+
+## Differential expression analysis
+* **24/04/20**: Loading differential expression data into **R**
+* **25/04/20**: Initial analysis using **DESeq2**
 
 # Used software
 
@@ -40,9 +51,11 @@
 | Canu | [man](https://canu.readthedocs.io/en/latest/index.html) | UPPMAX v1.8 | Correction and trimming of PacBio reads, genome assembly |
 | Circlator | [web](https://sanger-pathogens.github.io/circlator/) - [man](https://github.com/sanger-pathogens/circlator/wiki) | UPPMAX v1.5.5 | Circularisation of the assembly |
 |Circoletto| [info](http://tools.bat.infspire.org/circoletto/#info) | [Online v07.09.16](http://tools.bat.infspire.org/circoletto/) | Synteny visualisation |
+| DESeq2 |  [web](https://bioconductor.org/packages/release/bioc/html/DESeq2.html) - [man](https://bioc.ism.ac.jp/packages/2.14/bioc/vignettes/DESeq2/inst/doc/beginner.pdf) | Locally in R v1.26.0 | Differential expression analysis | 
 | eggNOGmapper | [man](https://github.com/eggnogdb/eggnog-mapper/wiki/eggNOG-mapper-v2) | [Online v2.0.0](http://eggnog-mapper.embl.de/) | Functional annotation |
 | FastQC| [web](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) - [man](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/) | UPPMAX v0.11.8 | Illumina reads Quality Check |
 | Gepard| [web](http://cube.univie.ac.at/gepard) | Locally v1.40 | Assembly vs Reference dot plot |
+| HTSeq | [man](https://htseq.readthedocs.io/en/release_0.9.1/count.html#count) | UPPMAX v0.9.1 | Read counting |
 |MultiQC| [web](https://multiqc.info/) - [man](https://multiqc.info/docs/#running-multiqc) | UPPMAX v1.8 | Summary of quality analyses for all reads |
 | MUMmer| [man](http://mummer.sourceforge.net/manual/) | UPPMAX v3.23 | Assembly vs Reference dot plot |
 | Prokka| [man](https://github.com/tseemann/prokka) | UPPMAX v1.12 | Genome annotation |
@@ -57,3 +70,4 @@
 * **bash** was used as a language to execute commands in different ways
 * **grep** was used to check outputs (for example, to find how many contigs were present in Canu's output)
 * **awk** was used to handle FASTA files (for example, to separate multi-FASTA files into multiple single FASTA files) and summarise BLAST outputs.
+* **R** was used for handling data from BAM files statistics and HTSeq counts, as well as to conduct differential expression analysis using DESeq2
