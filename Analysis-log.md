@@ -15,6 +15,7 @@
 ### Annotation
 * **08/04/20**: Run **Prokka** and **eggNOGmapper** on the assembly.
 * **27/04/20**: Initial comparison between both annotations using **R**
+* **12/05/20**: Annotation refinement using **R** and **BLAST**
 
 ### Synteny
 * **08/04/20**: Pick sequences for synteny analysis: _Leptospirillum ferriphilum_ ML04 (out of curiosity), _Leptospirillum ferrooxidans_, _Thermodesulfovibrio yellowstonii_ (2Mbp) and _Nitrospira defluvii_ (4Mbp).
@@ -39,14 +40,17 @@
 
 ### Differential expression analysis
 * **24/04/20**: Loading differential expression data into **R**
-* **25/04/20**: Initial analysis using **DESeq2**
+* **25/04/20**: Initial analysis using **DESeq2**, PCA plot
+* **08/05/20**: Volcano plot from **DESeq2** data
+* **12/05/20**: Heat map of most significantly differently expressed genes from **DESeq2** data
+* **13/05/20**: Differential expression of different functional categories from annotation and **DESeq2** data
 
 # Used software
 
 | Software | Links | Run details |  Analysis       |
 |:--------:|:-----:|:-----------:|:---------------:|
 | Artemis | [web](http://sanger-pathogens.github.io/Artemis/) - [man](https://github.com/sanger-pathogens/Artemis)| Locally v18.1.0 | Genome and synteny visualisation |
-| BLAST | [web](https://blast.ncbi.nlm.nih.gov/Blast.cgi) - [man](https://www.ncbi.nlm.nih.gov/books/NBK279690/) | UPPMAX v2.9.0+ | Contig verification, synteny analysis |
+| BLAST | [web](https://blast.ncbi.nlm.nih.gov/Blast.cgi) - [man](https://www.ncbi.nlm.nih.gov/books/NBK279690/) | UPPMAX v2.9.0+ | Contig verification, synteny analysis, annotation refinement |
 | BWA | [man](http://bio-bwa.sourceforge.net/bwa.shtml) | UPPMAX v0.7.17 | Mapping RNA reads |
 | Canu | [man](https://canu.readthedocs.io/en/latest/index.html) | UPPMAX v1.8 | Correction and trimming of PacBio reads, genome assembly |
 | Circlator | [web](https://sanger-pathogens.github.io/circlator/) - [man](https://github.com/sanger-pathogens/circlator/wiki) | UPPMAX v1.5.5 | Circularisation of the assembly |
@@ -70,4 +74,4 @@
 * **bash** was used as a language to execute commands in different ways
 * **grep** was used to check outputs (for example, to find how many contigs were present in Canu's output)
 * **awk** was used to handle FASTA files (for example, to separate multi-FASTA files into multiple single FASTA files) and summarise BLAST outputs.
-* **R** was used for handling data from BAM files statistics and HTSeq counts, as well as to conduct differential expression analysis using DESeq2
+* **R** was used for handling data from BAM files statistics, HTSeq counts and annotations, as well as to conduct differential expression analysis using DESeq2
