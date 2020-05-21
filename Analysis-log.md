@@ -33,6 +33,8 @@
 * **16/04/20**: Mapping the reads to the assembly using **BWA** and pipe it into **SAMtools** to generate a `.bam` file for each of the runs (using the paired reads output from **Trimmomatic**).
 * **22/04/20**: Extracting the mapping statistics using **SAMtools**. 
 * **22/04/20**: The statistics were identical between the technical replicates, so a **python script** was written and executed to compare the reads among themselves. The reads in the technical replicates were identical, so to save space and running time further analyses would be conducted in only half of the files. If kept, it might also bias further analyses, as we would be analysing double the data we actually have.
+* **08/05/20**: Indexing the BAM files with **samtools** for visualisation. Failed to visualise the files with **IGV** due to lack of memory.
+* **21/05/20**: Visualisation of BAM files with **Artemis**
 
 ### Read counting
 * **23/04/20**: Reads that mapped to CDS were counted using **HTSeq**
@@ -49,7 +51,7 @@
 
 | Software | Links | Run details |  Analysis       |
 |:--------:|:-----:|:-----------:|:---------------:|
-| Artemis | [web](http://sanger-pathogens.github.io/Artemis/) - [man](https://github.com/sanger-pathogens/Artemis)| Locally v18.1.0 | Genome and synteny visualisation |
+| Artemis | [web](http://sanger-pathogens.github.io/Artemis/) - [man](https://github.com/sanger-pathogens/Artemis)| Locally v18.1.0 | Mapped reads visualisation |
 | BLAST | [web](https://blast.ncbi.nlm.nih.gov/Blast.cgi) - [man](https://www.ncbi.nlm.nih.gov/books/NBK279690/) | UPPMAX v2.9.0+ | Contig verification, synteny analysis, annotation refinement |
 | BWA | [man](http://bio-bwa.sourceforge.net/bwa.shtml) | UPPMAX v0.7.17 | Mapping RNA reads |
 | Canu | [man](https://canu.readthedocs.io/en/latest/index.html) | UPPMAX v1.8 | Correction and trimming of PacBio reads, genome assembly |
