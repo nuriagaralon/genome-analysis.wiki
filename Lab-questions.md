@@ -117,6 +117,8 @@ It is difficult to evaluate the quality of a functional annotation without check
 
 **How comparable are the results obtained from two different structural annotation softwares?**
 
+Structural annotation in this project has only been conducted with Prokka. However, I imagine that different software would perform very similarly in this case, considering we are dealing with bacterial genomes. Since they do not have introns, the software does not have to predict splice sites or possible splice variants and "only" needs to find likely open reading frames.
+
 ## Homology search
 
 **How relevant is the output format that you choose?**
@@ -173,24 +175,34 @@ A SAM file consists of tab separated values. It has a header with 11 mandatory f
 
 A vcf or variant call format stores gene sequence variation. It consists in a header where lines start with `#` or `##`, and the variant information in 8 mandatory tab separated columns. A bcf file is the binary equivalent.
 
-**What is the difference between the variant quality, the mapping quality and the fastq quality?**
-
 ## Read counting
 
 **What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?**
 
-**In the metagenomics project, ​ the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?**
+The counts per gene range from 0 to over 500000 in one sample. Most genes have at least some expression. However, if the read count is very low, it might be to leakage in the expression, or an expression so low that it does not translate to function or not enough function. The fact that there is no read counts also does not mean that the gene is not expressed, it might mean that it simply failed to be sequenced because of its low expression. However, if none of the replicates has any read counts for that gene, it is likely that it is not expressed. 
 
 ## Expression analyses
 
 **If your expression results differ from those in the published article, why could it be?**
 
+It could be a difference in any of the steps of assembly, annotation or mapping. It is likely that such differences would arise if the used software or the used parameters are different. It could, for example, be due to mapping ambiguity. If a read can map in multiple areas, it usually would be classified as ambiguous, but maybe one software ultimately places it in one gene and another software in a different gene.
+
 **How do the different samples and replicates cluster together?**
+
+As can be seen in the [PCA plot](https://github.com/nuriagaralon/genome-analysis/blob/master/analyses/02_diff_expression/08_diffexpr_deseq2/PCA_culturetype.png), the culture types are clustered along the x axis, which explains 87% of the difference between them. The y axis explains the differences between biological replicates, a 9% of the total variance.
 
 **What effect and implications has the p-value selection in the expression results?**
 
+If we use a p-value of 0.05, it would mean that 5% of the tests will yield a significant p-value by chance. Since we are testing differential expression in 2525 genes simultaneously, around 125 of the tests would be false positives.
+
 **What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?**
+
+The q-value or adjusted p-value consists in correcting the p-values for multiple testing to avoid what is explained in the previous question. In this case, the p-values are corrected using the FDR method. This brings down the rate of false positives, and thus the adjusted p-value is the one that should be used to determine the statistical significance of the results.
 
 **Do you need a normalization step? What would you normalize against? Does DESeq do it?**
 
+Normalisation is needed in order to be able to compare between samples. DESeq requires an input of raw counts and performs the normalisation itself. It corrects for library size, which means that it will normalise it so the total number of reads is the same for all the samples, which will make the counts for each gene comparable between samples.
+
 **What would you do to increase the statistical power of your expression analysis?**
+
+There are two ways to increase it which are increasing replicates or increasing reads. For lowly expressed genes, both increase the statistical power significantly, but overall it is more important to increase replicates than reads. These replicates, however, have to be biological replicates; as they will allow us to take into account the individual biological variation between individuals or pools of individuals.
