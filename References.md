@@ -10,6 +10,11 @@ Madigan MT, Martinko JM, Bender KS, Buckley DH, Stahl DA. 2014. Brock biology of
 
 Zhang X, Liu X, Yang F, Chen L. 2018. Pan-Genome Analysis Links the Hereditary Variation of Leptospirillum ferriphilum With Its Evolutionary Adaptation. Frontiers in Microbiology, doi 10.3389/fmicb.2018.00577.
 
+Galleguillos P, Remonsellez F, Galleguillos F, Guiliani N, Castillo D, Demergasso C. 2008. Identification of differentially expressed genes in an industrial bioleaching heap processing low-grade copper sulphide ore elucidated by RNA arbitrarily primed polymerase chain reaction. Hydrometallurgy 94: 148–154.
+
+Paulino LC, Mello MP de, Ottoboni LMM. 2002. Differential gene expression in response to copper in Acidithiobacillus ferrooxidans analyzed by RNA arbitrarily primed polymerase chain reaction. ELECTROPHORESIS 23: 520–527.
+
+
 # Others
 These forums were used for specific help for errors and writing commands or code.
 
