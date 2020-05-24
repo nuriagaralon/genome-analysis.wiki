@@ -12,6 +12,8 @@
    * [Mapping](https://github.com/nuriagaralon/genome-analysis/wiki/2.-Differential-expression-analysis#mapping)
    * [Read counting](https://github.com/nuriagaralon/genome-analysis/wiki/2.-Differential-expression-analysis#read-counting)
    * [Differential expression analysis](https://github.com/nuriagaralon/genome-analysis/wiki/2.-Differential-expression-analysis#differential-expression-analysis)
+   * [Extra: Metabolic and Functional capabilities](https://github.com/nuriagaralon/genome-analysis/wiki/2.-Differential-expression-analysis#extra-metabolic-and-functional-capabilities)
+   * [Extra: Comparative genomics](https://github.com/nuriagaralon/genome-analysis/wiki/2.-Differential-expression-analysis#extra-comparative-genomics)
 * [Analysis log](https://github.com/nuriagaralon/genome-analysis/wiki/Analysis-log)
 * [Lab questions](https://github.com/nuriagaralon/genome-analysis/wiki/Lab-questions)
 * [References](https://github.com/nuriagaralon/genome-analysis/wiki/References)
