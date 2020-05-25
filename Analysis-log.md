@@ -47,12 +47,17 @@
 * **12/05/20**: Heat map of most significantly differently expressed genes from **DESeq2** data
 * **13/05/20**: Differential expression of different functional categories from annotation and **DESeq2** data
 
+### Metabolic and functional analysis
+* **23/05/20**: Analysis using **KEGG Mapper** and the ko numbers from eggNOGmapper 
+
+### Comparative genomics
+* **24/05/20**: Comparative genomics using **BLAST**
 # Used software
 
 | Software | Links | Run details |  Analysis       |
 |:--------:|:-----:|:-----------:|:---------------:|
 | Artemis | [web](http://sanger-pathogens.github.io/Artemis/) - [man](https://github.com/sanger-pathogens/Artemis)| Locally v18.1.0 | Mapped reads visualisation |
-| BLAST | [web](https://blast.ncbi.nlm.nih.gov/Blast.cgi) - [man](https://www.ncbi.nlm.nih.gov/books/NBK279690/) | UPPMAX v2.9.0+ | Contig verification, synteny analysis, annotation refinement |
+| BLAST | [web](https://blast.ncbi.nlm.nih.gov/Blast.cgi) - [man](https://www.ncbi.nlm.nih.gov/books/NBK279690/) | UPPMAX v2.9.0+ | Contig verification, synteny analysis, annotation refinement, comparative genomics |
 | BWA | [man](http://bio-bwa.sourceforge.net/bwa.shtml) | UPPMAX v0.7.17 | Mapping RNA reads |
 | Canu | [man](https://canu.readthedocs.io/en/latest/index.html) | UPPMAX v1.8 | Correction and trimming of PacBio reads, genome assembly |
 | Circlator | [web](https://sanger-pathogens.github.io/circlator/) - [man](https://github.com/sanger-pathogens/circlator/wiki) | UPPMAX v1.5.5 | Circularisation of the assembly |
@@ -62,6 +67,7 @@
 | FastQC| [web](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) - [man](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/) | UPPMAX v0.11.8 | Illumina reads Quality Check |
 | Gepard| [web](http://cube.univie.ac.at/gepard) | Locally v1.40 | Assembly vs Reference dot plot |
 | HTSeq | [man](https://htseq.readthedocs.io/en/release_0.9.1/count.html#count) | UPPMAX v0.9.1 | Read counting |
+| KEGG Mapper | [web](https://www.genome.jp/kegg/mapper.html) | [Online Updated July 2019](https://www.genome.jp/kegg/tool/map_pathway.html) |Metabolic and functional analysis |
 |MultiQC| [web](https://multiqc.info/) - [man](https://multiqc.info/docs/#running-multiqc) | UPPMAX v1.8 | Summary of quality analyses for all reads |
 | MUMmer| [man](http://mummer.sourceforge.net/manual/) | UPPMAX v3.23 | Assembly vs Reference dot plot |
 | Prokka| [man](https://github.com/tseemann/prokka) | UPPMAX v1.12 | Genome annotation |
@@ -69,11 +75,11 @@
 | SAMtools | [man](http://www.htslib.org/doc/samtools.html) | UPPMAX v1.10 | Handling read mapping files |
 |Trimmomatic| [man](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) | UPPMAX v0.36 | Trimming Illumina reads |
 
-
 ## Other software
 * **GitHub** was used for version control on the code and to store this wiki with analysis information.
 * **ssh** was used to connect to UPPMAX
 * **bash** was used as a language to execute commands in different ways
 * **grep** was used to check outputs (for example, to find how many contigs were present in Canu's output)
 * **awk** was used to handle FASTA files (for example, to separate multi-FASTA files into multiple single FASTA files) and summarise BLAST outputs.
+* **sed** was used to manipulate some files
 * **R** was used for handling data from BAM files statistics, HTSeq counts and annotations, as well as to conduct differential expression analysis using DESeq2
