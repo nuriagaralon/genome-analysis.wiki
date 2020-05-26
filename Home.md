@@ -8,9 +8,9 @@ Contact: nuria.garrigaalonso.5928@student.uu.se
 
 * **Project plan**: information about the aim, available data, data management plan, analyses and methods, workflow and time plan of the project.
 
-* **Analyses**: detailed workflow, step-by-step methodology, reasons why the steps were taken, code used to run them and summary of the output when appropriate.
+* **Analyses**: detailed workflow, step-by-step methodology, reasons why the steps were taken, code used to run them and summary of the output when appropriate. The results and discussion of the results are also in this section.
 
-* **Results and discussion**: results, discussion about the results and conclusions.
+* **Conclusion**: Short conclusion for the project.
 
 * **Analysis log**: daily log of the project and information about the software used for different analyses. For any information about the software, check the links to the manuals and/or webpages listed here. 
 
